@@ -1,0 +1,95 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        th,
+        td {
+            border: 2px solid;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!--Form For data Insertion-->
+
+    <form action="" id="dataForm">
+        <input type="text" id="name" placeholder="Enter Name"><br>
+
+        <input type="email" id="email" placeholder="Enter Your Email"><br>
+
+        <label for="">Gender</label>
+        <input type="radio" name="gender" value="male">
+        <label for="htm">Male</label>
+        <input type="radio" name="gender" value="female">
+        <label for="female">Female</label><br>
+        <label for=""></label>
+
+        <label for="">hobbie</label>
+        <input type="checkbox" name="dance" value="dance">
+        <label for="dance">Dance</label>
+        <input type="checkbox" name="running" value="run">
+        <label for="running">Run</label>
+        <input type="checkbox" name="sing" value="sing">
+        <label for="sing">sing</label><br>
+
+        <input type="number" name="Age" placeholder="Enter Your Age"><br>
+
+        <select id="stateSelect">
+            <option value="">Select an State</option>
+            <!-- <option value="">Gujrat</option> -->
+            <!-- <option value="">Maharastra</option> -->
+            <!-- <option value="">Rajasthan</option> -->
+        </select><br>
+
+        <select id="citySelect">
+            <option value="">Select an City</option>
+        </select><br>
+
+        <input type="submit" name="submit">
+
+        <input type="reset" name="clear" placeholder="cancel">
+
+    </form>
+
+    <!---Table Code For data-->
+
+    <table style="border: 1px solid black; border-collapse: collapse;" id="mytable">
+        <thead>
+            <tr>
+                <th>name</th>
+                <th>email</th>
+                <th>gender</th>
+                <th>hobbie</th>
+                <th>age</th>
+                <th>state</th>
+                <th>city</th>
+                <th>Created Time</th>
+                <th>Action1</th>
+                <th>Action2</th>
+
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            <!-- Data will be inserted here by JavaScript -->
+        </tbody>
+    </table>
+
+    <input type="text" id="searchBox" placeholder="Search...">
+    <div id="suggestionBox"></div>
+
+    <select id="sortSelect">
+        <option value="">Sort by Name</option>
+        <option value="asc">Ascending (A → Z)</option>
+        <option value="desc">Descending (Z → A)</option>
+    </select>
+
+
+    <script src="home.js"></script>
+</body>
+
+</html>
