@@ -1,16 +1,16 @@
 // global varibal
 let currentEditingRow = null;
-let isEditing = false;
+let isedit = false;
 
 // static data
 const data = [
-    { name: 'meet', email: 'meet@gmail.com', gender: 'male', hobbie: ['Dance','run','sing'], age: 24, state: 'Gujrat', city: 'surat' },
-    { name: 'krisha', email: 'krisha@gmail.com', gender: 'female', hobbie: ['run','sing'], age: 20, state: 'Gujrat', city: 'vadodara' },
+    { name: 'meet', email: 'meet@gmail.com', gender: 'male', hobbie: ['Dance', 'run', 'sing'], age: 24, state: 'Gujrat', city: 'surat' },
+    { name: 'krisha', email: 'krisha@gmail.com', gender: 'female', hobbie: ['run', 'sing'], age: 20, state: 'Gujrat', city: 'vadodara' },
 ];
 
 const tableBody = document.getElementById("tableBody");
 
-// load data fro static
+// load data from static 
 data.forEach(addStaticRow);
 
 function addStaticRow(item) {
@@ -87,11 +87,11 @@ stateSelect.addEventListener("change", () => {
 });
 
 // form submit
-document.getElementById("dataForm").addEventListener("submit", function(e) {
+document.getElementById("dataForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
-     if (!validateForm()) {
-        return; 
+    if (!validateForm()) {
+        return;
     }
 
     const name = document.getElementById("name").value;
@@ -103,7 +103,7 @@ document.getElementById("dataForm").addEventListener("submit", function(e) {
     const city = citySelect.value;
     const createdTime = new Date().toLocaleString();
 
-    if (isEditing) {
+    if (isedit) {
         // update old row
         currentEditingRow.children[0].textContent = name;
         currentEditingRow.children[1].textContent = email;
@@ -114,7 +114,7 @@ document.getElementById("dataForm").addEventListener("submit", function(e) {
         currentEditingRow.children[6].textContent = city;
 
         this.querySelector("input[type='submit']").value = "Submit";
-        isEditing = false;
+        isedit = false;
         currentEditingRow = null;
 
     } else {
@@ -141,7 +141,7 @@ document.getElementById("dataForm").addEventListener("submit", function(e) {
 
 // function for edit
 function fillFormForEdit(row) {
-    isEditing = true;
+    isedit = true;
     currentEditingRow = row;
 
     document.getElementById("name").value = row.children[0].textContent;
@@ -150,23 +150,26 @@ function fillFormForEdit(row) {
     let gender = row.children[2].textContent.trim().toLowerCase();
     document.querySelector(`input[name='gender'][value='${gender}']`).checked = true;
 
-// Hobbies fix
+    // Hobbies 
     let hobbies = row.children[3].textContent.split(",").map(h => h.trim().toLowerCase());
 
-    document.querySelectorAll("input[type='checkbox']").forEach(ch => {let val = ch.value.toLowerCase();
-    ch.checked = hobbies.some(h => h.includes(val));
+    document.querySelectorAll("input[type='checkbox']").forEach(ch => {
+        let val = ch.value.toLowerCase();
+        ch.checked = hobbies.some(h => h.includes(val));
     });
+
+    //age
 
     document.querySelector("input[name='Age']").value = row.children[4].textContent;
 
-    
+
 
     // state + city reload
     stateSelect.value = row.children[5].textContent;
     populateCities(stateSelect.value);
     citySelect.value = row.children[6].textContent;
 
- // Update button fix
+    // Update button fix
     let btn = document.querySelector("button[type='submit']") || document.querySelector("input[type='submit']");
     if (btn.tagName === "BUTTON") btn.textContent = "Update";
     else btn.value = "Update";
@@ -232,7 +235,7 @@ function validateForm() {
 document.getElementById("searchBox").addEventListener("input", function () {
     let keyword = this.value.toLowerCase();
     let suggestionBox = document.getElementById("suggestionBox");
-    suggestionBox.innerHTML = ""; 
+    suggestionBox.innerHTML = "";
 
     if (keyword === "") return; // nothing to show
 
@@ -267,10 +270,10 @@ document.getElementById("sortSelect").addEventListener("change", function () {
         let nameB = b.children[0].textContent.toLowerCase();
 
         if (order === "asc") {
-            return nameA.localeCompare(nameB); 
-        } 
+            return nameA.localeCompare(nameB);
+        }
         else {
-            return nameB.localeCompare(nameA); 
+            return nameB.localeCompare(nameA);
         }
     });
 
